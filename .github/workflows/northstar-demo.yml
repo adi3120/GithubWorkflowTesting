@@ -1,0 +1,35 @@
+name: North Star Hello World Demo
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  hello_world_pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout your code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Step 2: Build your Docker image (simulating North Star Docker Build Action)
+      - name: Build Docker Image
+        run: |
+          docker build -t northstar-hello .
+
+      # Step 3: Run the Docker container
+      - name: Run Container
+        run: |
+          docker run northstar-hello
+
+      # Step 4: Create a simple artifact (simulate build report)
+      - name: Create Artifact
+        run: echo "North Star build complete at $(date)" > build_report.txt
+
+      # Step 5: Upload the artifact
+      - name: Upload Build Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-report
+          path: build_report.txt
